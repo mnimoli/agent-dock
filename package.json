@@ -1,0 +1,71 @@
+{
+  "name": "@asunachen/agent-dock",
+  "version": "1.0.0",
+  "description": "One dock for all your coding agents.",
+  "type": "module",
+  "author": "mnimoli",
+  "homepage": "https://github.com/mnimoli/agent-dock",
+  "bugs": {
+    "url": "https://github.com/mnimoli/agent-dock/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mnimoli/agent-dock.git"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "bin": {
+    "agentdock": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/cli.ts",
+    "agentdock": "tsx src/cli.ts",
+    "start": "node dist/cli.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "tsc --noEmit",
+    "prepublishOnly": "pnpm test && pnpm build"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "agent",
+    "cli",
+    "codex",
+    "claude",
+    "opencode"
+  ],
+  "license": "MIT",
+  "packageManager": "pnpm@10.15.0",
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild"]
+  },
+  "dependencies": {
+    "commander": "^13.1.0",
+    "execa": "^9.5.2",
+    "ink": "^5.2.1",
+    "react": "^18.3.1",
+    "smol-toml": "^1.4.2",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "@types/react": "^18.3.18",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.8"
+  }
+}
